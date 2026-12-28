@@ -3,437 +3,555 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<meta name="theme-color" content="#ffd6e7">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8dce9">
 <title>somimiso ❤️</title>
 
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;font-family:Arial,sans-serif;background:#fff0f6;color:#54283f;color-scheme:light}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#fff0f6;
+ color:#54283f;
+}
 button,input,textarea{font:inherit}
-button{cursor:pointer;border:0}
+button{
+ border:0;
+ cursor:pointer;
+}
 .hidden{display:none!important}
-
-:root{
- --pink:#ed77a7;
- --deep:#a94070;
- --light:#ffe0ed;
- --white:#fff9fc;
+.app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{
+ padding:20px 16px;
+ text-align:center;
+ background:linear-gradient(135deg,#f6bfd5,#ffe5ef);
+ border-radius:0 0 25px 25px;
 }
-
-#gate{
- min-height:100dvh;display:grid;place-items:center;padding:20px;
- background:linear-gradient(145deg,#f9c4dc,#fff2f7)
-}
-.login{
- width:100%;max-width:380px;background:#fff9fc;padding:30px;
- border-radius:28px;text-align:center;
- box-shadow:0 15px 40px #b85c8530
-}
-.login h1{font-size:34px;color:#bd4f80}
-.login input{
- width:100%;padding:14px;border:1px solid #efb3cd;
- border-radius:14px;text-align:center;margin:12px 0
-}
-.btn{
- background:linear-gradient(120deg,#f08ab5,#bd4c80);
- color:white;padding:13px 20px;border-radius:14px;font-weight:bold
-}
-
-#app{max-width:650px;margin:auto;min-height:100dvh;padding-bottom:75px}
-header{padding:18px;background:#fff9fc;box-shadow:0 2px 12px #a9407010}
-header h1{margin:0;color:#c65385}
-main{padding:15px}
-.page{display:none}
-.page.active{display:block}
-
-.welcome{
- background:linear-gradient(130deg,#f5a9c8,#d96e9e);
- color:white;padding:23px;border-radius:22px;margin-bottom:15px
-}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;color:#87516a}
+.page{padding:17px}
 .card{
- background:#fff9fc;border:1px solid #f4d0df;border-radius:20px;
- padding:18px;margin-bottom:14px;box-shadow:0 5px 18px #a9407010
+ background:#fff;
+ border-radius:20px;
+ padding:17px;
+ margin-bottom:15px;
+ box-shadow:0 5px 18px #a94e7412;
 }
-.card h3{color:#bd4f80;margin-top:0}
-.card p{line-height:1.7}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{background:#ffe0ed;color:#923b65;padding:11px;border-radius:12px}
+h2{font-size:19px;margin:0 0 13px}
+h3{margin:0 0 9px}
+.btn{
+ background:#d94d89;
+ color:white;
+ padding:12px 17px;
+ border-radius:13px;
+ font-weight:bold;
+}
+.btn.light{background:#ffe2ed;color:#9b3765}
+.btn.full{width:100%;margin-top:9px}
+input,textarea{
+ width:100%;
+ padding:13px;
+ border:1px solid #f0c5d7;
+ border-radius:12px;
+ background:#fffafd;
+ outline:none;
+ color:#54283f;
+}
+textarea{resize:vertical;min-height:75px}
+.bottom{
+ position:fixed;
+ bottom:0;
+ left:0;right:0;
+ max-width:650px;
+ margin:auto;
+ display:flex;
+ justify-content:space-around;
+ background:#fff;
+ padding:10px 3px calc(10px + env(safe-area-inset-bottom));
+ box-shadow:0 -4px 15px #9b4b7015;
+ z-index:10;
+}
+.bottom button{
+ background:transparent;
+ color:#92536e;
+ font-size:12px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px;
+}
+.bottom span{font-size:21px}
+.welcome{text-align:center;padding:35px 20px}
+.welcome h2{font-size:23px}
+.small{font-size:12px;color:#a4778d}
+.result{
+ padding:13px;
+ background:#fff0f6;
+ border-radius:13px;
+ margin-top:12px;
+ line-height:1.7;
+}
+.option{
+ display:block;
+ width:100%;
+ padding:13px;
+ background:#fff0f6;
+ border-radius:12px;
+ margin:8px 0;
+ color:#713b55;
+ text-align:center;
+}
+.memory{
+ background:#fff5f9;
+ padding:13px;
+ border-radius:13px;
+ margin:10px 0;
+ overflow-wrap:anywhere;
+}
+.memory button{float:left;background:transparent;color:#b33d72}
 
-nav{
- position:fixed;bottom:0;left:0;right:0;background:#fff9fc;
- display:flex;justify-content:space-around;
- padding:9px 3px calc(9px + env(safe-area-inset-bottom));
- z-index:5;border-top:1px solid #f2d1df
+/* CHAT */
+#chatPage{
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#ffd6e7;
+ display:flex;
+ flex-direction:column;
+ max-width:650px;
+ margin:auto;
+ width:100%;
 }
-nav button{background:none;color:#995b77;font-size:12px;padding:8px}
-nav button.active{color:#d94e8c;font-weight:bold}
-textarea{
- width:100%;min-height:90px;border:1px solid #efb3cd;
- border-radius:12px;padding:12px
-}
-
-/* FULL SCREEN CHAT */
-#chatScreen{
- position:fixed;inset:0;z-index:20;
- background:#ffd6e7;display:none;flex-direction:column;
- width:100%;height:100dvh;overflow:hidden
-}
-#chatScreen.open{display:flex}
-
 .chatHeader{
- height:70px;flex-shrink:0;background:#fff9fc;
- display:flex;align-items:center;padding:8px 12px;gap:12px;
- box-shadow:0 2px 12px #9b4b7015;z-index:2
+ background:#f7a9c9;
+ padding:15px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ box-shadow:0 3px 12px #9b4b7020;
+ z-index:4;
 }
-.back{font-size:27px;color:#bd4f80;background:none;padding:5px}
-.avatar{
- width:45px;height:45px;border-radius:50%;
- background:linear-gradient(135deg,#f5b3ce,#d96e9e);
- display:grid;place-items:center;font-size:23px;
- box-shadow:inset 0 2px 5px #ffffff90
+.chatHeader button{
+ background:#fff1f7;
+ color:#8c315a;
+ border-radius:12px;
+ padding:9px 13px;
 }
-.person{flex:1}
-.person strong{display:block;color:#71314f}
-.person small{color:#b77a96}
-.headActions{display:flex;gap:15px;color:#bd4f80;font-size:20px}
-
-/* EXACT PINK BACKGROUND 🩷 */
 .chatMessages{
- flex:1;overflow-y:auto;padding:20px 13px;
- position:relative;
+ flex:1;
+ overflow-y:auto;
+ padding:15px;
  background:#ffd6e7!important;
+ position:relative;
+ isolation:isolate;
 }
-
-.dateLabel{
- position:relative;z-index:1;text-align:center;
- color:#a45c7c;background:#ffffffa8;border-radius:20px;
- padding:7px 14px;width:max-content;margin:4px auto 18px;
- font-size:11px;backdrop-filter:blur(5px)
+.chatMessages .heart{
+ position:absolute;
+ z-index:0;
+ pointer-events:none;
+ color:#fff;
+ opacity:.32;
+ text-shadow:0 3px 8px #c94e86,0 0 15px #fff;
+ filter:drop-shadow(0 5px 7px #b84b7b55);
+ animation:heartFloat 8s ease-in-out infinite;
 }
-
+@keyframes heartFloat{
+ 0%,100%{transform:translateY(0) rotate(-12deg) scale(.9);opacity:.22}
+ 50%{transform:translateY(-35px) rotate(15deg) scale(1.15);opacity:.48}
+}
 .bubble{
- position:relative;z-index:1;max-width:82%;
- padding:11px 13px;margin:9px 0;border-radius:17px;
- line-height:1.55;overflow-wrap:anywhere;font-size:15px;
- box-shadow:0 4px 12px #9b4b7010;color:#65344d
+ position:relative;
+ z-index:1;
+ max-width:82%;
+ padding:11px 13px;
+ margin:9px 0;
+ border-radius:17px;
+ line-height:1.55;
+ overflow-wrap:anywhere;
+ font-size:15px;
+ box-shadow:0 4px 12px #9b4b7010;
 }
 .bubble.me{
- background:linear-gradient(135deg,#ffd2e3,#f7b8d1);
- margin-left:auto;border-bottom-right-radius:4px
+ background:linear-gradient(135deg,#e85d9a,#bd3977);
+ color:#fff;
+ margin-left:auto;
+ border-bottom-right-radius:4px;
+ box-shadow:0 5px 14px #bd397740;
 }
 .bubble.her{
- background:linear-gradient(135deg,#fff,#ffe8f1);
- margin-right:auto;border-bottom-left-radius:4px
+ background:linear-gradient(135deg,#fff9fc,#ffeaf2);
+ color:#65344d;
+ margin-right:auto;
+ border-bottom-left-radius:4px;
+ box-shadow:0 5px 14px #bd397715;
 }
-.meta{text-align:left;font-size:10px;color:#ad7890;margin-top:5px}
-
-/* CHAT INPUT */
-.chatInputArea{
- flex-shrink:0;background:#fff9fc;padding:10px;
- display:flex;gap:8px;align-items:center;
- padding-bottom:calc(10px + env(safe-area-inset-bottom));
- box-shadow:0 -2px 12px #9b4b7010
+.meta{
+ text-align:left;
+ font-size:10px;
+ color:#ad7890;
+ margin-top:5px;
 }
-.chatInputArea input{
- flex:1;min-width:0;background:#fff0f6;
- border:1px solid #f2c5d9;border-radius:25px;
- padding:14px;color:#65344d;outline:none
+.bubble.me .meta{color:#ffe4ef}
+.bubble.her .meta{color:#ad7890}
+.chatInput{
+ display:flex;
+ gap:8px;
+ padding:11px;
+ background:#fff4f8;
+ z-index:4;
 }
-.send{
- width:47px;height:47px;border-radius:50%;
- background:linear-gradient(135deg,#f28bb6,#c34f83);
- color:white;font-size:20px;box-shadow:0 4px 10px #bd4f8040
+.chatInput input{flex:1;min-width:0}
+.chatInput button{
+ background:#d94d89;
+ color:white;
+ border-radius:13px;
+ padding:0 17px;
 }
-
-/* TRANSPARENT 3D HEARTS */
-.heart{
- position:absolute;pointer-events:none;z-index:0;
- color:#fff;opacity:.62;
- text-shadow:
-  0 2px 3px #d65b91,
-  0 5px 12px #d65b9170,
-  1px -1px 3px white,
-  -2px 2px 5px #f18bb8;
- filter:drop-shadow(0 8px 12px #c84c8240);
- animation:float 7s ease-in-out infinite
-}
-.heart:nth-child(2){animation-delay:-2s}
-.heart:nth-child(3){animation-delay:-4s}
-.heart:nth-child(4){animation-delay:-6s}
-.heart:nth-child(5){animation-delay:-3s}
-.heart:nth-child(6){animation-delay:-5s}
-.heart:nth-child(7){animation-delay:-1s}
-.heart:nth-child(8){animation-delay:-7s}
-
-@keyframes float{
- 0%,100%{transform:translateY(0) rotate(-12deg) scale(1)}
- 50%{transform:translateY(-28px) rotate(12deg) scale(1.18)}
+.dateLabel{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ font-size:11px;
+ color:#a34b73;
+ margin:10px;
 }
 </style>
 </head>
 
 <body>
 
-<section id="gate">
- <div class="login">
-  <div style="font-size:48px">❤️</div>
-  <h1>somimiso</h1>
-  <p>عالم صغير غير ديال جوج ❤️</p>
-  <input id="pass" type="password" placeholder="كود الدخول">
-  <button class="btn" style="width:100%" onclick="unlock()">دخول ❤️</button>
-  <p id="error" style="color:#bd4f80"></p>
+<!-- LOGIN -->
+<div id="login" class="app">
+ <div class="welcome">
+  <h1>somimiso ❤️</h1>
+  <p>عالم صغير غير بيناتنا بجوج</p>
+  <div class="card">
+   <h2>مرحبا بيكم ❤️</h2>
+   <p>دخل الكود باش تفتح التطبيق</p>
+   <input id="secret" type="password" placeholder="الكود السري">
+   <button class="btn full" onclick="login()">دخول ❤️</button>
+   <p id="loginError" class="small"></p>
+  </div>
  </div>
-</section>
+</div>
 
-<div id="app" class="hidden">
+<!-- MAIN APP -->
+<div id="mainApp" class="app hidden">
  <header>
   <h1>somimiso ❤️</h1>
-  <small>أنا ونتي… حكاية ما كتساليش</small>
+  <p>أنا وياك... ديما بجوج 🩷</p>
  </header>
 
- <main>
-  <section id="home" class="page active">
-   <div class="welcome">
-    <h2>مرحبا بيكم ❤️</h2>
-    <p>كل نهار فرصة جديدة باش تزيدو تقربو لبعضياتكم.</p>
-   </div>
-   <div class="card"><h3>❤️ تحدي اليوم</h3><p id="challenge"></p></div>
-   <div class="card"><h3>💬 سؤال اليوم</h3><p id="question"></p></div>
-   <div class="card">
-    <h3>شنو حاس دابا؟ ❤️</h3>
-    <div class="actions">
-     <button onclick="mood('🥰 فرحان')">🥰 فرحان</button>
-     <button onclick="mood('😘 رومانسي')">😘 رومانسي</button>
-     <button onclick="mood('😴 عيان')">😴 عيان</button>
-     <button onclick="mood('❤️ توحشتك')">❤️ توحشتك</button>
-    </div>
-    <p id="moodResult"></p>
-   </div>
-  </section>
+ <main id="homePage" class="page">
+  <div class="card" style="text-align:center">
+   <h2>مرحبا بحبيبي ❤️</h2>
+   <p>كل نهار فرصة جديدة باش نزيدو نقربو لبعضياتنا.</p>
+   <button class="btn" onclick="openChat()">💬 الشات ديالنا</button>
+  </div>
 
-  <section id="games" class="page">
-   <div class="card">
-    <h3>صراحة ولا جرأة؟ 😏</h3>
-    <div class="actions">
-     <button onclick="game('truth')">صراحة 💬</button>
-     <button onclick="game('dare')">جرأة 🔥</button>
-    </div>
-    <p id="gameResult">اختار اللعبة.</p>
-   </div>
-   <div class="card">
-    <h3>مهمة الحب ❤️</h3>
-    <p id="mission">ضغط باش تكتاشف مهمة جديدة.</p>
-    <button class="btn" onclick="newMission()">عطينا مهمة</button>
-   </div>
-  </section>
+  <div class="card">
+   <h2>🌸 سؤال اليوم</h2>
+   <p id="dailyQuestion"></p>
+   <textarea id="dailyAnswer" placeholder="جاوب هنا..."></textarea>
+   <button class="btn full" onclick="saveDaily()">حفظ الجواب</button>
+   <p id="dailyStatus" class="small"></p>
+  </div>
 
-  <section id="memories" class="page">
-   <div class="card">
-    <h3>ذكرياتنا ❤️</h3>
-    <textarea id="memoryText" placeholder="كتب ذكرى زوينة..."></textarea>
-    <br><br>
-    <button class="btn" onclick="saveMemory()">حفظ الذكرى</button>
+  <div class="card">
+   <h2>💗 الحالة ديالك اليوم</h2>
+   <p>كيفاش حاس براسك اليوم؟</p>
+   <div style="display:flex;justify-content:space-around;font-size:27px">
+    <button onclick="setMood('😍')">😍</button>
+    <button onclick="setMood('🥰')">🥰</button>
+    <button onclick="setMood('😊')">😊</button>
+    <button onclick="setMood('🥺')">🥺</button>
+    <button onclick="setMood('😴')">😴</button>
    </div>
-   <div id="memoryList"></div>
-  </section>
+   <p id="moodResult" class="result hidden"></p>
+  </div>
+
+  <div class="card">
+   <h2>💌 رسالة حب</h2>
+   <p id="loveMessage">وجودك فحياتي أحلى حاجة وقعات ليا ❤️</p>
+   <button class="btn light" onclick="newLove()">رسالة أخرى</button>
+  </div>
  </main>
 
- <nav>
-  <button class="active" onclick="showPage('home',this)">🏠 الرئيسية</button>
-  <button onclick="showPage('games',this)">🔥 الألعاب</button>
-  <button onclick="openChat()">💬 Chat</button>
-  <button onclick="showPage('memories',this)">📸 الذكريات</button>
-  <button onclick="logout()">خروج</button>
+ <main id="gamesPage" class="page hidden">
+  <div class="card">
+   <h2>🎲 صراحة ولا جرأة</h2>
+   <p>اختار شنو بغيتي تلعبو:</p>
+   <button class="btn full" onclick="truth()">صراحة 💬</button>
+   <button class="btn light full" onclick="dare()">جرأة 🔥</button>
+   <div id="gameResult" class="result hidden"></div>
+  </div>
+
+  <div class="card">
+   <h2>❤️ تحدي الحب</h2>
+   <p id="missionText">ضغط على الزر باش يبان ليكم تحدي جديد.</p>
+   <button class="btn full" onclick="newMission()">تحدي جديد</button>
+  </div>
+ </main>
+
+ <main id="memoriesPage" class="page hidden">
+  <div class="card">
+   <h2>📸 ذكرياتنا</h2>
+   <textarea id="memoryText" placeholder="كتب ذكرى زوينة بيناتكم..."></textarea>
+   <button class="btn full" onclick="addMemory()">حفظ الذكرى ❤️</button>
+  </div>
+  <div id="memoryList"></div>
+ </main>
+
+ <nav class="bottom">
+  <button onclick="showPage('homePage')"><span>🏠</span>الرئيسية</button>
+  <button onclick="showPage('gamesPage')"><span>🎮</span>الألعاب</button>
+  <button onclick="showPage('memoriesPage')"><span>💝</span>الذكريات</button>
+  <button onclick="openChat()"><span>💬</span>الشات</button>
  </nav>
 </div>
 
-<div id="chatScreen">
+<!-- FULLSCREEN CHAT -->
+<div id="chatPage" class="hidden">
  <div class="chatHeader">
-  <button class="back" onclick="closeChat()">‹</button>
-  <div class="avatar">❤️</div>
-  <div class="person">
-   <strong>حبيبتي ❤️</strong>
-   <small>مساحتنا الخاصة</small>
-  </div>
-  <div class="headActions"><span>♡</span><span>⋮</span></div>
+  <button onclick="closeChat()">رجوع ❮</button>
+  <strong>somimiso ❤️</strong>
+  <span>🩷</span>
  </div>
-
- <div class="chatMessages" id="messages">
-  <div class="heart" style="top:10%;left:8%;font-size:65px">♡</div>
-  <div class="heart" style="top:25%;right:7%;font-size:48px">♥</div>
-  <div class="heart" style="top:48%;left:28%;font-size:75px">♡</div>
-  <div class="heart" style="top:68%;right:22%;font-size:36px">♥</div>
-  <div class="heart" style="top:82%;left:12%;font-size:43px">♡</div>
-  <div class="heart" style="top:38%;right:42%;font-size:55px">♥</div>
-  <div class="heart" style="top:12%;right:35%;font-size:35px">♡</div>
-  <div class="heart" style="top:75%;left:65%;font-size:60px">♥</div>
-  <div class="dateLabel">اليوم ❤️</div>
- </div>
-
- <div class="chatInputArea">
-  <input id="messageInput" placeholder="كتب رسالة..." autocomplete="off">
-  <button class="send" onclick="sendMessage()">➤</button>
+ <div id="messages" class="chatMessages"></div>
+ <div class="chatInput">
+  <input id="chatText" type="text" placeholder="كتب رسالة لحبيبي...">
+  <button onclick="sendMessage()">إرسال</button>
  </div>
 </div>
 
 <script>
 const SECRET_CODE="202404";
 
-function unlock(){
- if(document.getElementById('pass').value===SECRET_CODE){
-  document.getElementById('gate').classList.add('hidden');
-  document.getElementById('app').classList.remove('hidden');
+function login(){
+ const value=document.getElementById("secret").value;
+ if(value===SECRET_CODE){
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("mainApp").classList.remove("hidden");
   loadMemories();
  }else{
-  document.getElementById('error').textContent='الكود غير صحيح';
+  document.getElementById("loginError").textContent="الكود ماشي صحيح ❤️";
  }
 }
 
-document.getElementById('pass').addEventListener('keydown',e=>{
- if(e.key==='Enter')unlock();
+document.getElementById("secret").addEventListener("keydown",e=>{
+ if(e.key==="Enter")login();
 });
 
-function logout(){
- closeChat();
- document.getElementById('app').classList.add('hidden');
- document.getElementById('gate').classList.remove('hidden');
- document.getElementById('pass').value='';
-}
-
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- btn.classList.add('active');
-}
-
-function openChat(){
- document.getElementById('chatScreen').classList.add('open');
- loadChat();
- document.getElementById('messageInput').focus();
-}
-
-function closeChat(){
- document.getElementById('chatScreen').classList.remove('open');
-}
-
-function getMessages(){
- try{return JSON.parse(localStorage.getItem('somimisoMessages')||'[]')}
- catch(e){return []}
-}
-
-function loadChat(){
- const box=document.getElementById('messages');
- box.innerHTML=`
- <div class="heart" style="top:10%;left:8%;font-size:65px">♡</div>
- <div class="heart" style="top:25%;right:7%;font-size:48px">♥</div>
- <div class="heart" style="top:48%;left:28%;font-size:75px">♡</div>
- <div class="heart" style="top:68%;right:22%;font-size:36px">♥</div>
- <div class="heart" style="top:82%;left:12%;font-size:43px">♡</div>
- <div class="heart" style="top:38%;right:42%;font-size:55px">♥</div>
- <div class="heart" style="top:12%;right:35%;font-size:35px">♡</div>
- <div class="heart" style="top:75%;left:65%;font-size:60px">♥</div>
- <div class="dateLabel">اليوم ❤️</div>`;
-
- getMessages().forEach(m=>{
-  const b=document.createElement('div');
-  b.className='bubble '+(m.sender==='me'?'me':'her');
-  const t=document.createElement('div');
-  t.textContent=m.text;
-  b.appendChild(t);
-  const meta=document.createElement('div');
-  meta.className='meta';
-  meta.textContent=m.time+(m.sender==='me'?' ✓✓':'');
-  b.appendChild(meta);
-  box.appendChild(b);
+function showPage(id){
+ ["homePage","gamesPage","memoriesPage"].forEach(p=>{
+  document.getElementById(p).classList.add("hidden");
  });
- box.scrollTop=box.scrollHeight;
+ document.getElementById(id).classList.remove("hidden");
 }
-
-function sendMessage(){
- const input=document.getElementById('messageInput');
- const value=input.value.trim();
- if(!value)return;
- const a=getMessages();
- a.push({
-  sender:'me',
-  text:value,
-  time:new Date().toLocaleTimeString('fr-MA',{hour:'2-digit',minute:'2-digit'})
- });
- localStorage.setItem('somimisoMessages',JSON.stringify(a));
- input.value='';
- loadChat();
-}
-
-document.getElementById('messageInput').addEventListener('keydown',e=>{
- if(e.key==='Enter')sendMessage();
-});
-
-const challenges=[
- "كل واحد يقول للآخر 3 حوايج كيعجبوه فيه ❤️",
- "عطيو لبعضياتكم حضنة طويلة.",
- "صيفطو رسالة حب من القلب.",
- "تفرجو فتصويرة قديمة وحكيو على ذكراها.",
- "خططو لموعد رومانسي بجوج."
-];
 
 const questions=[
- "شنو أول حاجة عجباتك فيا؟",
- "شنو أجمل ذكرى عندك معايا؟",
- "شنو الحاجة اللي كتمنى نديروها بجوج؟",
- "فاش كتحس براسك قريب مني بزاف؟",
- "شنو كلمة مني كتفرحك؟"
+ "شنو أول حاجة عجباتك فيا؟ ❤️",
+ "شنو أجمل ذكرى بيناتنا؟",
+ "فين بغيتي نمشيو بجوج؟",
+ "شنو الحاجة اللي كتخليك تفرح معايا؟",
+ "إلا رجع بيك الوقت، واش غادي تختارني مرة أخرى؟",
+ "شنو أكثر حاجة كتعجبك فالعلاقة ديالنا؟",
+ "شنو حلم بغيتي نحققوه بجوج؟"
 ];
 
-function dailyPick(a){
- const d=new Date();
- const n=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);
- return a[n%a.length];
+const today=new Date().toDateString();
+const qIndex=Math.floor(Date.now()/86400000)%questions.length;
+document.getElementById("dailyQuestion").textContent=questions[qIndex];
+
+function saveDaily(){
+ const answer=document.getElementById("dailyAnswer").value.trim();
+ if(!answer)return;
+ localStorage.setItem("daily_"+today,answer);
+ document.getElementById("dailyStatus").textContent="تحفظ الجواب ديالك ❤️";
+}
+const oldAnswer=localStorage.getItem("daily_"+today);
+if(oldAnswer){
+ document.getElementById("dailyAnswer").value=oldAnswer;
+ document.getElementById("dailyStatus").textContent="الجواب ديالك محفوظ ❤️";
 }
 
-document.getElementById('challenge').textContent=dailyPick(challenges);
-document.getElementById('question').textContent=dailyPick(questions);
-
-function game(type){
- const a=type==='truth'
- ?["شنو أكثر حاجة كتخليك تحس بالحب؟","شنو المفاجأة اللي كتمنى نديرها ليك؟","شنو أكثر صفة كتعجبك فيا؟"]
- :["قول ليا 5 حوايج كتعجبك فيا.","عطيني حضنة طويلة.","اختار أغنية كتفكرك فيا."];
- document.getElementById('gameResult').textContent=a[Math.floor(Math.random()*a.length)];
+function setMood(mood){
+ document.getElementById("moodResult").classList.remove("hidden");
+ document.getElementById("moodResult").textContent="المود ديالك اليوم: "+mood+" ❤️";
+ localStorage.setItem("somimisoMood",mood);
 }
 
+const loveMessages=[
+ "كنبغيك أكثر مما تقدر تتصور ❤️",
+ "نتي أحلى صدفة فحياتي 🥰",
+ "بغيت نبقى نضحك معاك حتى نشيبو بجوج ❤️",
+ "وجودك حديا كافيني على الدنيا كاملة 🩷",
+ "كل نهار كنلقى سبب جديد باش نحبك أكثر."
+];
+function newLove(){
+ document.getElementById("loveMessage").textContent=
+ loveMessages[Math.floor(Math.random()*loveMessages.length)];
+}
+
+const truths=[
+ "شنو أكثر حاجة كتخاف تخسرها؟",
+ "واش كاينة شي حاجة بغيتي تقوليها ليا؟",
+ "شنو أكثر موقف فرحك معايا؟",
+ "شنو الحاجة اللي كتمنى نبدلها فحياتي؟",
+ "كيفاش كتشوف مستقبلنا؟"
+];
+const dares=[
+ "صيفط ليا رسالة حب من قلبك ❤️",
+ "عطيني حضن طويل إلا كنت حداك 🥰",
+ "قول ليا ثلاثة حوايج كتعجبك فيا.",
+ "اختار لينا موعد رومانسي.",
+ "صيفط ليا فويس كتقول فيه كنبغيك."
+];
+function truth(){
+ showGame(truths);
+}
+function dare(){
+ showGame(dares);
+}
+function showGame(arr){
+ const el=document.getElementById("gameResult");
+ el.classList.remove("hidden");
+ el.textContent=arr[Math.floor(Math.random()*arr.length)];
+}
+
+const missions=[
+ "كل واحد يقول للآخر علاش كيبغيه ❤️",
+ "ديرو صورة زوينة بجوج 📸",
+ "تفرجو فشي فيلم بجوج 🍿",
+ "كل واحد يذكر أجمل لحظة عاشها مع الآخر.",
+ "قولو لبعضياتكم شي حاجة عمرها ما تقالت.",
+ "خططو لنهار كامل غير ديالكم."
+];
 function newMission(){
- const a=["وجد مفاجأة صغيرة للآخر.","قولو لبعضياتكم كلمة زوينة.","اختارو أغنية تكون ديالكم.","ديرو موعد بلا تليفونات."];
- document.getElementById('mission').textContent=a[Math.floor(Math.random()*a.length)];
+ document.getElementById("missionText").textContent=
+ missions[Math.floor(Math.random()*missions.length)];
 }
 
-function mood(m){
- document.getElementById('moodResult').textContent='المود ديالك: '+m+' ❤️';
+/* MEMORIES */
+function getMemories(){
+ return JSON.parse(localStorage.getItem("somimisoMemories")||"[]");
 }
-
-function saveMemory(){
- const input=document.getElementById('memoryText');
- const v=input.value.trim();
- if(!v)return;
- let a=[];
- try{a=JSON.parse(localStorage.getItem('somimisoMemories')||'[]')}catch(e){}
- a.unshift(v);
- localStorage.setItem('somimisoMemories',JSON.stringify(a));
- input.value='';
+function addMemory(){
+ const input=document.getElementById("memoryText");
+ const value=input.value.trim();
+ if(!value)return;
+ const memories=getMemories();
+ memories.unshift({text:value,date:new Date().toLocaleDateString("fr-FR")});
+ localStorage.setItem("somimisoMemories",JSON.stringify(memories));
+ input.value="";
+ loadMemories();
+}
+function loadMemories(){
+ const list=document.getElementById("memoryList");
+ if(!list)return;
+ const memories=getMemories();
+ list.innerHTML="";
+ memories.forEach((m,i)=>{
+  const item=document.createElement("div");
+  item.className="memory";
+  const text=document.createElement("div");
+  text.textContent=m.text;
+  const date=document.createElement("p");
+  date.className="small";
+  date.textContent=m.date||"";
+  const del=document.createElement("button");
+  del.textContent="حذف";
+  del.onclick=()=>deleteMemory(i);
+  item.append(text,date,del);
+  list.appendChild(item);
+ });
+}
+function deleteMemory(index){
+ const memories=getMemories();
+ memories.splice(index,1);
+ localStorage.setItem("somimisoMemories",JSON.stringify(memories));
  loadMemories();
 }
 
-function loadMemories(){
- const box=document.getElementById('memoryList');
- box.innerHTML='';
- let a=[];
- try{a=JSON.parse(localStorage.getItem('somimisoMemories')||'[]')}catch(e){}
- a.forEach(v=>{
-  const c=document.createElement('div');
-  c.className='card';
-  c.textContent='❤️ '+v;
-  box.appendChild(c);
+/* CHAT */
+function getMessages(){
+ return JSON.parse(localStorage.getItem("somimisoMessages")||"[]");
+}
+function saveMessages(messages){
+ localStorage.setItem("somimisoMessages",JSON.stringify(messages));
+}
+function openChat(){
+ document.getElementById("chatPage").classList.remove("hidden");
+ loadChat();
+}
+function closeChat(){
+ document.getElementById("chatPage").classList.add("hidden");
+}
+function sendMessage(){
+ const input=document.getElementById("chatText");
+ const text=input.value.trim();
+ if(!text)return;
+ const messages=getMessages();
+ messages.push({
+  text:text,
+  sender:"me",
+  time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
  });
+ saveMessages(messages);
+ input.value="";
+ loadChat();
+}
+document.getElementById("chatText").addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+
+function loadChat(){
+ const area=document.getElementById("messages");
+ area.innerHTML="";
+
+ /* القلوب الشفافة المتحركة */
+ const hearts=[
+  {x:8,y:12,s:34,d:1},
+  {x:76,y:18,s:27,d:3},
+  {x:42,y:32,s:40,d:2},
+  {x:88,y:47,s:31,d:4},
+  {x:15,y:58,s:28,d:2},
+  {x:60,y:69,s:38,d:1},
+  {x:30,y:82,s:25,d:3},
+  {x:80,y:90,s:35,d:5}
+ ];
+ hearts.forEach(h=>{
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent=Math.random()>.5?"♡":"♥";
+  heart.style.left=h.x+"%";
+  heart.style.top=h.y+"%";
+  heart.style.fontSize=h.s+"px";
+  heart.style.animationDelay="-"+h.d+"s";
+  area.appendChild(heart);
+ });
+
+ const label=document.createElement("div");
+ label.className="dateLabel";
+ label.textContent="بداية حكايتنا ❤️";
+ area.appendChild(label);
+
+ getMessages().forEach(message=>{
+  const bubble=document.createElement("div");
+  bubble.className="bubble "+(message.sender==="me"?"me":"her");
+
+  const content=document.createElement("div");
+  content.textContent=message.text;
+
+  const meta=document.createElement("div");
+  meta.className="meta";
+  meta.textContent=message.time||"";
+
+  bubble.append(content,meta);
+  area.appendChild(bubble);
+ });
+
+ area.scrollTop=area.scrollHeight;
 }
 </script>
 </body>
