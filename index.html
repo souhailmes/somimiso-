@@ -1,304 +1,257 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ary">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#190d20">
-<title>somimiso ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170d19">
+<title>somimiso❤️</title>
 <style>
+:root{--bg:#120d16;--panel:#211725;--pink:#ff4f91;--soft:#ffc1d8;--text:#fff4fa;--muted:#bdaaba;--green:#075e54}
 *{box-sizing:border-box}
-body{
- margin:0;background:#170e1d;color:#fff;
- font-family:Arial,sans-serif;padding:18px;
-}
-header{text-align:center;padding:22px 0}
-.logo{font-size:35px;font-weight:bold;color:#ff83b5}
-.sub{color:#cdb4ca;font-size:13px}
-.card{
- background:#291a30;border:1px solid #54334f;
- border-radius:19px;padding:18px;margin:15px 0;
-}
-h2{font-size:19px;margin:4px 0 12px}
-p{line-height:1.7}
-button{
- border:0;border-radius:13px;padding:14px;
- background:#e95d98;color:white;font-weight:bold;
- font-size:15px;width:100%;margin-top:9px;
- cursor:pointer;
-}
-.secondary{background:#49304f}
-input,textarea{
- width:100%;padding:14px;border-radius:12px;
- border:1px solid #704665;background:#1c1122;
- color:white;font-size:16px;margin-top:8px;
-}
-.result{
- display:none;background:#432440;border-radius:13px;
- padding:15px;margin-top:12px;line-height:1.8;
-}
-#app{display:none}
-#gate{
- max-width:430px;margin:12vh auto 0;text-align:center;
-}
-.heart{font-size:55px;margin:20px}
-.small{font-size:12px;color:#c6a9c1}
-.tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tabs button{flex:1;min-width:90px}
-.message{
- background:#472641;border-radius:13px;padding:12px;
- margin:8px 0;line-height:1.6;
-}
-.mine{background:#65304f}
-footer{text-align:center;color:#a88ca5;padding:25px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+.hidden{display:none!important}
+#gate{min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at top,#51213e,#120d16 65%)}
+.login{width:min(390px,100%);background:#211725;padding:30px 23px;border-radius:25px;text-align:center;border:1px solid #563048}
+.logo{font-size:42px;margin-bottom:10px}
+.login h1{margin:5px 0;color:#ff8db8}
+.login p{color:var(--muted)}
+.login input{width:100%;padding:15px;border-radius:13px;border:1px solid #65435a;background:#160f19;color:white;text-align:center;margin:12px 0}
+.primary{background:linear-gradient(120deg,#ff4f91,#b83e9c);color:white;padding:14px 20px;border-radius:13px;font-weight:bold}
+#app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
+header{padding:19px 17px 13px;background:#1c1320;position:sticky;top:0;z-index:5;border-bottom:1px solid #39243a}
+header h1{margin:0;color:#ff83b1;font-size:25px}
+header small{color:var(--muted)}
+main{padding:16px}
+.welcome{background:linear-gradient(130deg,#592447,#30203b);padding:22px;border-radius:20px;margin-bottom:16px}
+.welcome h2{margin:0 0 8px}
+.card{background:var(--panel);border:1px solid #3b293d;border-radius:19px;padding:18px;margin-bottom:14px}
+.card h3{margin:0 0 12px;color:#ff9bc0}
+.card p{line-height:1.65;color:#f7e8f0}
+.tag{font-size:12px;color:#ffb3d0;background:#48243c;padding:6px 10px;border-radius:30px;display:inline-block;margin-bottom:9px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.actions button,.choice{background:#43243b;color:#ffe5f0;padding:11px 14px;border-radius:12px}
+.actions button.active,.choice.active{background:#ff4f91;color:white}
+nav{position:fixed;bottom:0;left:0;right:0;background:#211725;border-top:1px solid #493147;display:flex;justify-content:center;gap:4px;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:10}
+nav button{background:transparent;color:#c9b3c4;padding:9px 10px;border-radius:12px;font-size:12px}
+nav button.active{background:#49243c;color:#ff9fc4}
+.page{display:none}.page.active{display:block}
+#chatPage{padding:0;margin:-16px;min-height:calc(100vh - 155px);background:#0d191b}
+.chathead{background:#183b36;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:#ff75a9;display:grid;place-items:center;font-size:22px}
+.chathead strong{display:block}.chathead small{color:#c3d7d2}
+.chatbody{padding:15px 12px;min-height:55vh;background-color:#0d191b;background-image:radial-gradient(#20302e 1px,transparent 1px);background-size:18px 18px}
+.bubble{max-width:82%;padding:10px 12px;margin:9px 0;border-radius:13px;line-height:1.45;overflow-wrap:anywhere;position:relative}
+.bubble.me{background:#075e54;margin-left:auto;border-top-right-radius:3px}
+.bubble.her{background:#263b38;margin-right:auto;border-top-left-radius:3px}
+.meta{text-align:right;font-size:10px;color:#b5d0c9;margin-top:5px}
+.chatbar{display:flex;gap:8px;padding:10px;background:#172a27;position:sticky;bottom:64px}
+.chatbar input{flex:1;min-width:0;background:#263b38;border:0;border-radius:25px;padding:13px;color:white}
+.send{background:#ff4f91;color:white;border-radius:50%;width:45px;height:45px;font-size:19px}
+.switcher{display:flex;gap:7px;padding:10px;background:#172a27}
+.switcher button{flex:1;background:#29423e;color:white;padding:9px;border-radius:10px}
+.switcher button.active{background:#ff4f91}
+footer{text-align:center;color:#8f7d8c;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 
-<div id="gate">
- <div class="logo">somimiso ❤️</div>
- <div class="sub">العالم الصغير ديالنا بجوج</div>
- <div class="heart">🔐</div>
- <h2>دخل الكود السري</h2>
- <p class="small">هاد العالم غير لينا بجوج ❤️</p>
- <input id="pin" type="password" inputmode="numeric"
- maxlength="12" placeholder="الكود السري">
- <button onclick="login()">دخول ❤️</button>
- <p id="error" style="color:#ff83b5"></p>
-</div>
-
-<div id="app">
-<header>
- <div class="logo">somimiso ❤️</div>
- <div class="sub">أنا ونتي… وعالمنا الخاص</div>
-</header>
-
-<section class="card" style="text-align:center;background:linear-gradient(130deg,#70294f,#30203d)">
- <div style="font-size:42px">💗</div>
- <h2>مرحبا بيكم فالعالم ديالكم</h2>
- <p id="today"></p>
- <p>كل نهار بداية جديدة ❤️</p>
-</section>
-
-<div class="tabs">
- <button onclick="showSection('daily')">🌹 اليوم</button>
- <button class="secondary" onclick="showSection('game')">😈 اللعبة</button>
- <button class="secondary" onclick="showSection('chat')">💬 Chat</button>
-</div>
-
-<section class="card" id="daily">
- <h2>🔥 تحدي اليوم</h2>
- <p class="small">تحدي جديد كل نهار</p>
- <div id="dailyChallenge" class="result" style="display:block"></div>
- <button onclick="newChallenge()">تحدي آخر</button>
- <button class="secondary" onclick="showDailyQuestion()">💌 سؤال اليوم</button>
- <div id="dailyQuestion" class="result"></div>
-</section>
-
-<section class="card" id="game" style="display:none">
- <h2>😈 حقيقة ولا جرأة؟</h2>
- <p class="small">اختارو اللعبة اللي بغيتو</p>
- <button onclick="play('truth')">حقيقة ❤️</button>
- <button class="secondary" onclick="play('dare')">جرأة 🔥</button>
- <div id="gameResult" class="result"></div>
- <p class="small">أي واحد فيكم يقدر يرفض أي تحدي بلا ضغط.</p>
-</section>
-
-<section class="card" id="chat" style="display:none">
- <h2>💬 Chat ديالنا</h2>
- <p class="small">محادثة تجريبية محفوظة فهاد الجهاز فقط.</p>
- <div class="tabs">
-  <button onclick="setSender('أنا')">أنا</button>
-  <button class="secondary" onclick="setSender('مرتي')">مرتي</button>
+<section id="gate">
+ <div class="login">
+  <div class="logo">❤️</div>
+  <h1>somimiso</h1>
+  <p>عالم صغير غير ديال جوج ❤️</p>
+  <input id="pass" type="password" placeholder="دخل كود الدخول">
+  <button class="primary" style="width:100%" onclick="unlock()">دخول ❤️</button>
+  <p id="error" style="color:#ff8db8"></p>
  </div>
- <div id="messages"></div>
- <textarea id="messageInput" rows="2" placeholder="كتب رسالة..."></textarea>
- <button onclick="sendMessage()">صيفط ❤️</button>
- <button class="secondary" onclick="clearMessages()">مسح الرسائل من هاد الجهاز</button>
 </section>
 
-<section class="card">
- <h2>❤️ شنو حاس دابا؟</h2>
- <button onclick="mood('كنبغيك بزاف ❤️')">كنبغيك بزاف</button>
- <button class="secondary" onclick="mood('توحشتك 🥰')">توحشتك</button>
- <button class="secondary" onclick="mood('بغيت ندوز معاك وقت زوين 😈')">بغيت ندوز معاك وقت زوين</button>
- <div id="moodResult" class="result"></div>
-</section>
+<div id="app" class="hidden">
+ <header>
+  <h1>somimiso❤️</h1>
+  <small>أنا ونتي… حكاية ما كتساليش</small>
+ </header>
 
-<button class="secondary" onclick="logout()">خروج 🔒</button>
-<footer>صايبناه غير لينا بجوج ❤️<br>somimiso</footer>
+ <main>
+  <section id="home" class="page active">
+   <div class="welcome">
+    <h2>مرحبا بيكم ❤️</h2>
+    <p>كل نهار فرصة جديدة باش تزيدو تقربو لبعضياتكم.</p>
+   </div>
+   <div class="card">
+    <span class="tag">تحدي اليوم</span>
+    <h3 id="challengeTitle">تحدي اليوم ❤️</h3>
+    <p id="challenge"></p>
+   </div>
+   <div class="card">
+    <span class="tag">سؤال اليوم</span>
+    <h3>جاوبو بصراحة 💬</h3>
+    <p id="question"></p>
+   </div>
+   <div class="card">
+    <h3>كيف داير المود ديالك اليوم؟</h3>
+    <div class="actions" id="moods">
+     <button onclick="setMood('🥰 فرحان')">🥰 فرحان</button>
+     <button onclick="setMood('😘 رومانسي')">😘 رومانسي</button>
+     <button onclick="setMood('😴 عيان')">😴 عيان</button>
+     <button onclick="setMood('❤️ محتاج الحنان')">❤️ محتاج الحنان</button>
+    </div>
+    <p id="moodResult"></p>
+   </div>
+  </section>
+
+  <section id="games" class="page">
+   <div class="card">
+    <span class="tag">لعبة بيناتكم</span>
+    <h3>صراحة ولا جرأة؟ 😏</h3>
+    <div class="actions">
+     <button onclick="game('truth')">صراحة 💬</button>
+     <button onclick="game('dare')">جرأة 🔥</button>
+    </div>
+    <p id="gameResult">اختار باش نخرجو ليكم سؤال أو تحدي.</p>
+   </div>
+   <div class="card">
+    <h3>مهمة الحب ❤️</h3>
+    <p id="mission">ضغطو على الزر باش تكتاشفو مهمة جديدة.</p>
+    <button class="primary" onclick="newMission()">عطينا مهمة</button>
+   </div>
+  </section>
+
+  <section id="chat" class="page">
+   <div id="chatPage">
+    <div class="chathead">
+     <div class="avatar">❤️</div>
+     <div><strong>حبيبتي</strong><small>مساحتنا الخاصة</small></div>
+    </div>
+    <div class="switcher">
+     <button id="meBtn" class="active" onclick="setSender('me')">أنا</button>
+     <button id="herBtn" onclick="setSender('her')">مرتي</button>
+    </div>
+    <div class="chatbody" id="messages"></div>
+    <div class="chatbar">
+     <input id="messageInput" placeholder="كتب شي حاجة زوينة..." onkeydown="if(event.key==='Enter')sendMessage()">
+     <button class="send" onclick="sendMessage()">➤</button>
+    </div>
+   </div>
+  </section>
+
+  <section id="memories" class="page">
+   <div class="card">
+    <h3>ذكرياتنا ❤️</h3>
+    <p>كل لحظة زوينة بيناتكم تستاهل تبقى محفوظة.</p>
+    <textarea id="memoryText" placeholder="كتب ذكرى زوينة..." style="width:100%;min-height:100px;background:#160f19;color:white;border:1px solid #65435a;border-radius:12px;padding:12px"></textarea>
+    <button class="primary" onclick="saveMemory()">حفظ الذكرى</button>
+   </div>
+   <div id="memoryList"></div>
+  </section>
+ </main>
+
+ <nav>
+  <button class="active" onclick="showPage('home',this)">🏠 الرئيسية</button>
+  <button onclick="showPage('games',this)">🔥 الألعاب</button>
+  <button onclick="showPage('chat',this)">💬 الشات</button>
+  <button onclick="showPage('memories',this)">📸 الذكريات</button>
+  <button onclick="logout()">خروج</button>
+ </nav>
+ <footer>صنع بحب ❤️ somimiso</footer>
 </div>
 
 <script>
-/* تنبيه: هاد الكود حاجز بسيط فقط، ماشي حماية حقيقية.
-   الكود ظاهر داخل ملفات الموقع المنشورة. */
-
 const SECRET_CODE = "202404";
 
-const challenges=[
-"كل واحد يقول للتاني شنو أكثر حاجة كتعجبو فيه ❤️",
-"عطيو لبعضياتكم بوسة طويلة 💋",
-"ديرو موعد رومانسي الليلة 🥰",
-"كل واحد يختار أغنية كتعبر على الحب ديالو 🎶",
-"قول للتاني واحد الأمنية اللي بغيتي تحققوها بجوج.",
-"كل واحد يختار تحدي جريء، والآخر عندو الحق يقبل أو يرفض 😈",
-"ديرو عشاء بجوج بلا تلفونات 🍓",
-"كل واحد يكتب للتاني رسالة حب قصيرة 💌",
-"تفرجو ففيلم رومانسي بجوج 🎬",
-"كل واحد يقول للتاني سر صغير على أجمل ذكرى بيناتكم."
-];
-
-const truths=[
-"شنو أكثر حاجة كتخليك تحس بالحب معايا؟",
-"شنو أجمل ذكرى بيناتنا؟",
-"شنو حاجة جديدة بغيتي نجربوها بجوج؟",
-"شنو أكثر حاجة كتوحشك فيا ملي كنكون بعيد؟",
-"شنو المفاجأة اللي كتتمناها مني؟",
-"شنو أكثر تصرف مني كيخليك تبتسم؟",
-"شنو أمنية رومانسية بغيتي نحققوها؟",
-"شنو الحاجة اللي كتخليك تحس بالقرب مني؟",
-"شنو الموعد المثالي بالنسبة ليك؟",
-"شنو أكثر حاجة جريئة ورومانسية كتتمناها بيناتنا؟"
-];
-
-const dares=[
-"عطي للتاني 3 بوسات 💋",
-"همس ليه بكلام زوين ❤️",
-"اختار أغنية ورقصو بجوج.",
-"عطي للتاني مساج رومانسي.",
-"كل واحد يقترح تحدي جريء، وبالتراضي تختارو واحد 🔥",
-"دير مفاجأة صغيرة للتاني.",
-"قول للتاني 3 حوايج كتعجبك فيه.",
-"خلي التاني يختار نشاط الليلة.",
-"كتب رسالة جريئة ورومانسية للتاني.",
-"ديرو موعد خاص بلا مقاطعات."
-];
-
-const questions=[
-"إلا رجعنا لأول نهار تلاقينا، شنو غادي تقول ليا؟",
-"شنو الحلم اللي بغيتي نحققوه بجوج؟",
-"شنو أكثر تصرف مني كيعجبك؟",
-"فين بغيتي نمشيو فالموعد الجاي؟",
-"شنو الحاجة اللي كتخليك تحس أنني قريب ليك؟",
-"شنو أحلى مفاجأة ممكن نديرها ليك؟",
-"شنو الذكرى اللي بغيتي نعاودو نعيشوها؟"
-];
-
-let sender="أنا";
-
-function login(){
- const value=document.getElementById("pin").value;
- if(value===SECRET_CODE){
-  document.getElementById("gate").style.display="none";
-  document.getElementById("app").style.display="block";
-  sessionStorage.setItem("somimisoOpen","yes");
-  startApp();
+function unlock(){
+ if(document.getElementById('pass').value===SECRET_CODE){
+  document.getElementById('gate').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  loadChat();loadMemories();
  }else{
-  document.getElementById("error").textContent="الكود ماشي صحيح، عاود جرب ❤️";
+  document.getElementById('error').textContent='الكود ماشي صحيح، عاود حاول.';
  }
 }
-
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
 function logout(){
- sessionStorage.removeItem("somimisoOpen");
- location.reload();
+ document.getElementById('app').classList.add('hidden');
+ document.getElementById('gate').classList.remove('hidden');
+ document.getElementById('pass').value='';
 }
-
-function showSection(id){
- ["daily","game","chat"].forEach(x=>{
-  document.getElementById(x).style.display=x===id?"block":"none";
- });
- if(id==="chat")renderMessages();
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ if(id==='chat')loadChat();
 }
-
-function todayIndex(arr){
+const challenges=[
+"كل واحد يقول للآخر 3 حوايج كيعجبوه فيه ❤️",
+"عطيو لبعضياتكم حضنة طويلة بلا كلام.",
+"صيفطو لبعضياتكم رسالة حب من القلب.",
+"تفرجو فتصويرة قديمة وحكيو على ذكراها.",
+"كل واحد يختار موعد رومانسي للآخر.",
+"قولو لبعضياتكم شنو أكثر لحظة ما كتنسوش.",
+"ديرو موعد صغير غير بجوج وبلا تلفونات."
+];
+const questions=[
+"شنو أول حاجة عجباتك فيا؟",
+"شنو أجمل ذكرى عندك معايا؟",
+"شنو الحاجة اللي كتمنى نديروها بجوج؟",
+"فاش كتحس براسك قريب مني بزاف؟",
+"شنو كلمة مني كتفرحك؟",
+"كيفاش كتشوف حياتنا من هنا لخمس سنين؟"
+];
+function dailyPick(arr){
  const d=new Date();
- const start=new Date(d.getFullYear(),0,0);
- const day=Math.floor((d-start)/86400000);
- return day%arr.length;
+ const day=Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(d.getFullYear(),0,0))/86400000);
+ return arr[day%arr.length];
 }
-
-function startApp(){
- const d=new Date();
- document.getElementById("today").textContent=
- d.toLocaleDateString("ar-MA",{weekday:"long",year:"numeric",month:"long",day:"numeric"});
- document.getElementById("dailyChallenge").textContent=challenges[todayIndex(challenges)];
+document.getElementById('challenge').textContent=dailyPick(challenges);
+document.getElementById('question').textContent=dailyPick(questions);
+function game(type){
+ const truths=["شنو أكثر حاجة كتخليك تحس بالحب؟","واش كاينة شي مفاجأة كتمنى نديرها ليك؟","شنو سر صغير عمرك قلتيه ليا؟","شنو أكثر صفة كتعجبك فيا؟"];
+ const dares=["قول ليا 5 حوايج كتعجبك فيا.","عطيني حضنة لمدة 30 ثانية.","اختار أغنية كتفكرك فيا.","صيفط ليا رسالة رومانسية دابا."];
+ const arr=type==='truth'?truths:dares;
+ document.getElementById('gameResult').textContent=arr[Math.floor(Math.random()*arr.length)];
 }
-
-function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
-
-function newChallenge(){
- document.getElementById("dailyChallenge").textContent=pick(challenges);
+const missions=["وجد مفاجأة صغيرة للآخر.","قولو لبعضياتكم كلمة زوينة.","اختارو أغنية تكون ديالكم بجوج.","ديرو موعد بلا تليفونات.","كل واحد يكتب رسالة للآخر."];
+function newMission(){document.getElementById('mission').textContent=missions[Math.floor(Math.random()*missions.length)]}
+function setMood(m){document.getElementById('moodResult').textContent='المود ديالك: '+m+' ❤️';localStorage.setItem('somimisoMood',m)}
+let sender='me';
+function setSender(s){
+ sender=s;
+ document.getElementById('meBtn').classList.toggle('active',s==='me');
+ document.getElementById('herBtn').classList.toggle('active',s==='her');
 }
-
-function showDailyQuestion(){
- const el=document.getElementById("dailyQuestion");
- el.textContent=questions[todayIndex(questions)];
- el.style.display="block";
-}
-
-function play(type){
- const arr=type==="truth"?truths:dares;
- const el=document.getElementById("gameResult");
- el.textContent=pick(arr);
- el.style.display="block";
-}
-
-function mood(text){
- const el=document.getElementById("moodResult");
- el.textContent=text;
- el.style.display="block";
-}
-
-function setSender(name){sender=name}
-
-function getMessages(){
- try{return JSON.parse(localStorage.getItem("somimisoMessages")||"[]")}
- catch(e){return []}
-}
-
-function sendMessage(){
- const input=document.getElementById("messageInput");
- const text=input.value.trim();
- if(!text)return;
- const msgs=getMessages();
- msgs.push({sender:sender,text:text,time:new Date().toLocaleTimeString("ar-MA",{hour:"2-digit",minute:"2-digit"})});
- localStorage.setItem("somimisoMessages",JSON.stringify(msgs));
- input.value="";
- renderMessages();
-}
-
-function renderMessages(){
- const box=document.getElementById("messages");
- box.innerHTML="";
+function getMessages(){try{return JSON.parse(localStorage.getItem('somimisoMessages')||'[]')}catch(e){return []}}
+function loadChat(){
+ const box=document.getElementById('messages');box.innerHTML='';
  getMessages().forEach(m=>{
-  const el=document.createElement("div");
-  el.className="message"+(m.sender==="أنا"?" mine":"");
-  const strong=document.createElement("strong");
-  strong.textContent=m.sender+" : ";
-  const content=document.createElement("span");
-  content.textContent=m.text;
-  const time=document.createElement("div");
-  time.className="small";
-  time.textContent=m.time;
-  el.append(strong,content,time);
-  box.appendChild(el);
+  const b=document.createElement('div');b.className='bubble '+m.sender;
+  const t=document.createElement('div');t.textContent=m.text;b.appendChild(t);
+  const meta=document.createElement('div');meta.className='meta';
+  meta.textContent=m.time+(m.sender==='me'?' ✓✓':'');b.appendChild(meta);box.appendChild(b);
  });
+ box.scrollTop=box.scrollHeight;
 }
-
-function clearMessages(){
- if(confirm("واش متأكد بغيتي تمسح الرسائل من هاد الجهاز؟")){
-  localStorage.removeItem("somimisoMessages");
-  renderMessages();
- }
+function sendMessage(){
+ const input=document.getElementById('messageInput');
+ const value=input.value.trim();if(!value)return;
+ const messages=getMessages();
+ messages.push({sender,text:value,time:new Date().toLocaleTimeString('fr-MA',{hour:'2-digit',minute:'2-digit'})});
+ localStorage.setItem('somimisoMessages',JSON.stringify(messages));
+ input.value='';loadChat();
 }
-
-document.getElementById("pin").addEventListener("keydown",e=>{
- if(e.key==="Enter")login();
-});
-
-if(sessionStorage.getItem("somimisoOpen")==="yes"){
- document.getElementById("gate").style.display="none";
- document.getElementById("app").style.display="block";
- startApp();
+function setMood(m){document.getElementById('moodResult').textContent='المود ديالك: '+m+' ❤️';localStorage.setItem('somimisoMood',m)}
+function saveMemory(){
+ const input=document.getElementById('memoryText'),v=input.value.trim();if(!v)return;
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('somimisoMemories')||'[]')}catch(e){}
+ arr.unshift(v);localStorage.setItem('somimisoMemories',JSON.stringify(arr));
+ input.value='';loadMemories();
+}
+function loadMemories(){
+ const box=document.getElementById('memoryList');box.innerHTML='';
+ let arr=[];try{arr=JSON.parse(localStorage.getItem('somimisoMemories')||'[]')}catch(e){}
+ arr.forEach(v=>{const c=document.createElement('div');c.className='card';c.textContent='❤️ '+v;box.appendChild(c)});
 }
 </script>
 </body>
