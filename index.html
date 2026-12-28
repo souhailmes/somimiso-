@@ -18,6 +18,7 @@ button,input,textarea{font:inherit}
 button{border:0;cursor:pointer}
 .hidden{display:none!important}
 .app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
+
 header{
  padding:20px 16px;
  text-align:center;
@@ -27,6 +28,7 @@ header{
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0;color:#87516a}
 .page{padding:17px}
+
 .card{
  background:#fff;
  border-radius:20px;
@@ -36,6 +38,7 @@ header p{margin:7px 0 0;color:#87516a}
 }
 h2{font-size:19px;margin:0 0 13px}
 h3{margin:0 0 9px}
+
 .btn{
  background:#d94d89;
  color:white;
@@ -45,6 +48,7 @@ h3{margin:0 0 9px}
 }
 .btn.light{background:#ffe2ed;color:#9b3765}
 .btn.full{width:100%;margin-top:9px}
+
 input,textarea{
  width:100%;
  padding:13px;
@@ -55,6 +59,7 @@ input,textarea{
  color:#54283f;
 }
 textarea{resize:vertical;min-height:75px}
+
 .bottom{
  position:fixed;
  bottom:0;
@@ -78,9 +83,11 @@ textarea{resize:vertical;min-height:75px}
  gap:4px;
 }
 .bottom span{font-size:21px}
+
 .welcome{text-align:center;padding:35px 20px}
 .welcome h2{font-size:23px}
 .small{font-size:12px;color:#a4778d}
+
 .result{
  padding:13px;
  background:#fff0f6;
@@ -109,6 +116,7 @@ textarea{resize:vertical;min-height:75px}
  margin:auto;
  width:100%;
 }
+
 .chatHeader{
  background:#f7a9c9;
  padding:15px;
@@ -124,6 +132,8 @@ textarea{resize:vertical;min-height:75px}
  border-radius:12px;
  padding:9px 13px;
 }
+
+/* خلفية الشات: وردية والقلوب باينين */
 .chatMessages{
  flex:1;
  overflow-y:auto;
@@ -131,10 +141,9 @@ textarea{resize:vertical;min-height:75px}
  background:#ffd6e7!important;
  position:relative;
  isolation:isolate;
- display:flex;
- flex-direction:column;
- align-items:stretch;
 }
+
+/* القلوب الشفافة المتحركة */
 .chatMessages .heart{
  position:absolute;
  z-index:0;
@@ -145,56 +154,59 @@ textarea{resize:vertical;min-height:75px}
  filter:drop-shadow(0 5px 7px #b84b7b55);
  animation:heartFloat 8s ease-in-out infinite;
 }
+
 @keyframes heartFloat{
- 0%,100%{transform:translateY(0) rotate(-12deg) scale(.9);opacity:.22}
- 50%{transform:translateY(-35px) rotate(15deg) scale(1.15);opacity:.48}
+ 0%,100%{
+  transform:translateY(0) rotate(-12deg) scale(.9);
+  opacity:.22;
+ }
+ 50%{
+  transform:translateY(-35px) rotate(15deg) scale(1.15);
+  opacity:.48;
+ }
 }
 
-/* فقاعات الرسائل */
+/* الرسائل: الفقاعة على قد الكتابة */
 .bubble{
  position:relative;
  z-index:1;
  display:table;
  width:fit-content;
- max-width:82%;
- padding:11px 13px;
- margin:9px 0;
+ max-width:75%;
+ padding:9px 12px;
+ margin:8px 0;
  border-radius:17px;
- line-height:1.55;
+ line-height:1.5;
  overflow-wrap:anywhere;
  font-size:15px;
- box-shadow:0 4px 12px #9b4b7010;
 }
 
+/* رسائلك */
 .bubble.me{
- background:linear-gradient(135deg,#e85d9a,#bd3977);
+ background:#bd3977;
  color:#fff;
- width:fit-content;
- max-width:82%;
- margin-right:0;
  margin-left:auto;
+ margin-right:0;
  border-bottom-right-radius:4px;
- box-shadow:0 5px 14px #bd397740;
+ box-shadow:0 4px 12px #bd397730;
 }
 
+/* رسائل الزوجة */
 .bubble.her{
- background:linear-gradient(135deg,#fff9fc,#ffeaf2);
+ background:#fff9fc;
  color:#65344d;
- width:fit-content;
- max-width:82%;
  margin-right:auto;
  margin-left:0;
  border-bottom-left-radius:4px;
- box-shadow:0 5px 14px #bd397715;
+ box-shadow:0 4px 12px #bd397715;
 }
 
-.meta{
- text-align:left;
+.bubble .meta{
  font-size:10px;
- color:#ad7890;
- margin-top:5px;
+ text-align:left;
+ margin-top:4px;
+ color:#ffe4ef;
 }
-.bubble.me .meta{color:#ffe4ef}
 .bubble.her .meta{color:#ad7890}
 
 .dateLabel{
@@ -225,6 +237,7 @@ textarea{resize:vertical;min-height:75px}
 
 <body>
 
+<!-- LOGIN -->
 <div id="login" class="app">
  <div class="welcome">
   <h1>somimiso ❤️</h1>
@@ -239,6 +252,7 @@ textarea{resize:vertical;min-height:75px}
  </div>
 </div>
 
+<!-- MAIN APP -->
 <div id="mainApp" class="app hidden">
  <header>
   <h1>somimiso ❤️</h1>
@@ -313,13 +327,16 @@ textarea{resize:vertical;min-height:75px}
  </nav>
 </div>
 
+<!-- FULLSCREEN CHAT -->
 <div id="chatPage" class="hidden">
  <div class="chatHeader">
   <button onclick="closeChat()">رجوع ❮</button>
   <strong>somimiso ❤️</strong>
   <span>🩷</span>
  </div>
+
  <div id="messages" class="chatMessages"></div>
+
  <div class="chatInput">
   <input id="chatText" type="text" placeholder="كتب رسالة لحبيبي...">
   <button onclick="sendMessage()">إرسال</button>
@@ -339,6 +356,7 @@ function login(){
   document.getElementById("loginError").textContent="الكود ماشي صحيح ❤️";
  }
 }
+
 document.getElementById("secret").addEventListener("keydown",e=>{
  if(e.key==="Enter")login();
 });
@@ -350,6 +368,7 @@ function showPage(id){
  document.getElementById(id).classList.remove("hidden");
 }
 
+/* DAILY QUESTION */
 const questions=[
  "شنو أول حاجة عجباتك فيا؟ ❤️",
  "شنو أجمل ذكرى بيناتنا؟",
@@ -370,12 +389,14 @@ function saveDaily(){
  localStorage.setItem("daily_"+today,answer);
  document.getElementById("dailyStatus").textContent="تحفظ الجواب ديالك ❤️";
 }
+
 const oldAnswer=localStorage.getItem("daily_"+today);
 if(oldAnswer){
  document.getElementById("dailyAnswer").value=oldAnswer;
  document.getElementById("dailyStatus").textContent="الجواب ديالك محفوظ ❤️";
 }
 
+/* MOOD */
 function setMood(mood){
  const el=document.getElementById("moodResult");
  el.classList.remove("hidden");
@@ -383,6 +404,7 @@ function setMood(mood){
  localStorage.setItem("somimisoMood",mood);
 }
 
+/* LOVE MESSAGES */
 const loveMessages=[
  "كنبغيك أكثر مما تقدر تتصور ❤️",
  "نتي أحلى صدفة فحياتي 🥰",
@@ -390,11 +412,13 @@ const loveMessages=[
  "وجودك حديا كافيني على الدنيا كاملة 🩷",
  "كل نهار كنلقى سبب جديد باش نحبك أكثر."
 ];
+
 function newLove(){
  document.getElementById("loveMessage").textContent=
  loveMessages[Math.floor(Math.random()*loveMessages.length)];
 }
 
+/* TRUTH OR DARE */
 const truths=[
  "شنو أكثر حاجة كتخاف تخسرها؟",
  "واش كاينة شي حاجة بغيتي تقوليها ليا؟",
@@ -402,6 +426,7 @@ const truths=[
  "شنو الحاجة اللي كتمنى نبدلها فحياتي؟",
  "كيفاش كتشوف مستقبلنا؟"
 ];
+
 const dares=[
  "صيفط ليا رسالة حب من قلبك ❤️",
  "عطيني حضن طويل إلا كنت حداك 🥰",
@@ -409,14 +434,17 @@ const dares=[
  "اختار لينا موعد رومانسي.",
  "صيفط ليا فويس كتقول فيه كنبغيك."
 ];
+
 function truth(){showGame(truths)}
 function dare(){showGame(dares)}
+
 function showGame(arr){
  const el=document.getElementById("gameResult");
  el.classList.remove("hidden");
  el.textContent=arr[Math.floor(Math.random()*arr.length)];
 }
 
+/* MISSIONS */
 const missions=[
  "كل واحد يقول للآخر علاش كيبغيه ❤️",
  "ديرو صورة زوينة بجوج 📸",
@@ -425,6 +453,7 @@ const missions=[
  "قولو لبعضياتكم شي حاجة عمرها ما تقالت.",
  "خططو لنهار كامل غير ديالكم."
 ];
+
 function newMission(){
  document.getElementById("missionText").textContent=
  missions[Math.floor(Math.random()*missions.length)];
@@ -434,36 +463,50 @@ function newMission(){
 function getMemories(){
  return JSON.parse(localStorage.getItem("somimisoMemories")||"[]");
 }
+
 function addMemory(){
  const input=document.getElementById("memoryText");
  const value=input.value.trim();
  if(!value)return;
+
  const memories=getMemories();
- memories.unshift({text:value,date:new Date().toLocaleDateString("fr-FR")});
+ memories.unshift({
+  text:value,
+  date:new Date().toLocaleDateString("fr-FR")
+ });
+
  localStorage.setItem("somimisoMemories",JSON.stringify(memories));
  input.value="";
  loadMemories();
 }
+
 function loadMemories(){
  const list=document.getElementById("memoryList");
  if(!list)return;
+
  const memories=getMemories();
  list.innerHTML="";
+
  memories.forEach((m,i)=>{
   const item=document.createElement("div");
   item.className="memory";
+
   const text=document.createElement("div");
   text.textContent=m.text;
+
   const date=document.createElement("p");
   date.className="small";
   date.textContent=m.date||"";
+
   const del=document.createElement("button");
   del.textContent="حذف";
   del.onclick=()=>deleteMemory(i);
+
   item.append(text,date,del);
   list.appendChild(item);
  });
 }
+
 function deleteMemory(index){
  const memories=getMemories();
  memories.splice(index,1);
@@ -475,30 +518,41 @@ function deleteMemory(index){
 function getMessages(){
  return JSON.parse(localStorage.getItem("somimisoMessages")||"[]");
 }
+
 function saveMessages(messages){
  localStorage.setItem("somimisoMessages",JSON.stringify(messages));
 }
+
 function openChat(){
  document.getElementById("chatPage").classList.remove("hidden");
  loadChat();
 }
+
 function closeChat(){
  document.getElementById("chatPage").classList.add("hidden");
 }
+
 function sendMessage(){
  const input=document.getElementById("chatText");
  const text=input.value.trim();
  if(!text)return;
+
  const messages=getMessages();
+
  messages.push({
   text:text,
   sender:"me",
-  time:new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})
+  time:new Date().toLocaleTimeString("fr-FR",{
+   hour:"2-digit",
+   minute:"2-digit"
+  })
  });
+
  saveMessages(messages);
  input.value="";
  loadChat();
 }
+
 document.getElementById("chatText").addEventListener("keydown",e=>{
  if(e.key==="Enter")sendMessage();
 });
@@ -507,6 +561,7 @@ function loadChat(){
  const area=document.getElementById("messages");
  area.innerHTML="";
 
+ /* FLOATING HEARTS */
  const hearts=[
   {x:8,y:12,s:34,d:1},
   {x:76,y:18,s:27,d:3},
@@ -517,6 +572,7 @@ function loadChat(){
   {x:30,y:82,s:25,d:3},
   {x:80,y:90,s:35,d:5}
  ];
+
  hearts.forEach(h=>{
   const heart=document.createElement("div");
   heart.className="heart";
@@ -547,8 +603,10 @@ function loadChat(){
   bubble.append(content,meta);
   area.appendChild(bubble);
  });
+
  area.scrollTop=area.scrollHeight;
 }
 </script>
+
 </body>
 </html>
