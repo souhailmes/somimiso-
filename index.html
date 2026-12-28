@@ -15,10 +15,7 @@ body{
  color:#54283f;
 }
 button,input,textarea{font:inherit}
-button{
- border:0;
- cursor:pointer;
-}
+button{border:0;cursor:pointer}
 .hidden{display:none!important}
 .app{max-width:650px;margin:auto;min-height:100vh;padding-bottom:85px}
 header{
@@ -91,16 +88,6 @@ textarea{resize:vertical;min-height:75px}
  margin-top:12px;
  line-height:1.7;
 }
-.option{
- display:block;
- width:100%;
- padding:13px;
- background:#fff0f6;
- border-radius:12px;
- margin:8px 0;
- color:#713b55;
- text-align:center;
-}
 .memory{
  background:#fff5f9;
  padding:13px;
@@ -144,6 +131,9 @@ textarea{resize:vertical;min-height:75px}
  background:#ffd6e7!important;
  position:relative;
  isolation:isolate;
+ display:flex;
+ flex-direction:column;
+ align-items:stretch;
 }
 .chatMessages .heart{
  position:absolute;
@@ -159,9 +149,13 @@ textarea{resize:vertical;min-height:75px}
  0%,100%{transform:translateY(0) rotate(-12deg) scale(.9);opacity:.22}
  50%{transform:translateY(-35px) rotate(15deg) scale(1.15);opacity:.48}
 }
+
+/* فقاعات الرسائل */
 .bubble{
  position:relative;
  z-index:1;
+ display:table;
+ width:fit-content;
  max-width:82%;
  padding:11px 13px;
  margin:9px 0;
@@ -171,20 +165,29 @@ textarea{resize:vertical;min-height:75px}
  font-size:15px;
  box-shadow:0 4px 12px #9b4b7010;
 }
+
 .bubble.me{
  background:linear-gradient(135deg,#e85d9a,#bd3977);
  color:#fff;
+ width:fit-content;
+ max-width:82%;
+ margin-right:0;
  margin-left:auto;
  border-bottom-right-radius:4px;
  box-shadow:0 5px 14px #bd397740;
 }
+
 .bubble.her{
  background:linear-gradient(135deg,#fff9fc,#ffeaf2);
  color:#65344d;
+ width:fit-content;
+ max-width:82%;
  margin-right:auto;
+ margin-left:0;
  border-bottom-left-radius:4px;
  box-shadow:0 5px 14px #bd397715;
 }
+
 .meta{
  text-align:left;
  font-size:10px;
@@ -193,6 +196,16 @@ textarea{resize:vertical;min-height:75px}
 }
 .bubble.me .meta{color:#ffe4ef}
 .bubble.her .meta{color:#ad7890}
+
+.dateLabel{
+ position:relative;
+ z-index:1;
+ text-align:center;
+ font-size:11px;
+ color:#a34b73;
+ margin:10px;
+}
+
 .chatInput{
  display:flex;
  gap:8px;
@@ -207,20 +220,11 @@ textarea{resize:vertical;min-height:75px}
  border-radius:13px;
  padding:0 17px;
 }
-.dateLabel{
- position:relative;
- z-index:1;
- text-align:center;
- font-size:11px;
- color:#a34b73;
- margin:10px;
-}
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
 <div id="login" class="app">
  <div class="welcome">
   <h1>somimiso ❤️</h1>
@@ -235,7 +239,6 @@ textarea{resize:vertical;min-height:75px}
  </div>
 </div>
 
-<!-- MAIN APP -->
 <div id="mainApp" class="app hidden">
  <header>
   <h1>somimiso ❤️</h1>
@@ -310,7 +313,6 @@ textarea{resize:vertical;min-height:75px}
  </nav>
 </div>
 
-<!-- FULLSCREEN CHAT -->
 <div id="chatPage" class="hidden">
  <div class="chatHeader">
   <button onclick="closeChat()">رجوع ❮</button>
@@ -337,7 +339,6 @@ function login(){
   document.getElementById("loginError").textContent="الكود ماشي صحيح ❤️";
  }
 }
-
 document.getElementById("secret").addEventListener("keydown",e=>{
  if(e.key==="Enter")login();
 });
@@ -376,8 +377,9 @@ if(oldAnswer){
 }
 
 function setMood(mood){
- document.getElementById("moodResult").classList.remove("hidden");
- document.getElementById("moodResult").textContent="المود ديالك اليوم: "+mood+" ❤️";
+ const el=document.getElementById("moodResult");
+ el.classList.remove("hidden");
+ el.textContent="المود ديالك اليوم: "+mood+" ❤️";
  localStorage.setItem("somimisoMood",mood);
 }
 
@@ -407,12 +409,8 @@ const dares=[
  "اختار لينا موعد رومانسي.",
  "صيفط ليا فويس كتقول فيه كنبغيك."
 ];
-function truth(){
- showGame(truths);
-}
-function dare(){
- showGame(dares);
-}
+function truth(){showGame(truths)}
+function dare(){showGame(dares)}
 function showGame(arr){
  const el=document.getElementById("gameResult");
  el.classList.remove("hidden");
@@ -509,7 +507,6 @@ function loadChat(){
  const area=document.getElementById("messages");
  area.innerHTML="";
 
- /* القلوب الشفافة المتحركة */
  const hearts=[
   {x:8,y:12,s:34,d:1},
   {x:76,y:18,s:27,d:3},
@@ -550,7 +547,6 @@ function loadChat(){
   bubble.append(content,meta);
   area.appendChild(bubble);
  });
-
  area.scrollTop=area.scrollHeight;
 }
 </script>
